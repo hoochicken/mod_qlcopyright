@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package        mod_qlcopyright
  * @copyright      Copyright (C) 2026 ql.de All rights reserved.
@@ -6,23 +7,13 @@
  * @license        GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-// no direct access
-defined('_JEXEC') or die;
+\defined('_JEXEC') or die;
 
-/** @var $position1 */
-/** @var $position2 */
-/** @var $position3 */
-/** @var \Joomla\Registry\Registry $params */
+/** @var list<array{position: int, type: string, html: string}> $parts html is already escaped */
 
 ?>
 <div class="qlcopyright">
-    <?php if (!empty($position1)): ?>
-        <span class="position1 <?php echo $params->get('position2', ''); ?>"><?php echo $position1; ?></span>
-    <?php endif; ?>
-    <?php if (!empty($position2)): ?>
-        <span class="position2 <?php echo $params->get('position2', ''); ?>"><?php echo $position2; ?></span>
-    <?php endif; ?>
-    <?php if (!empty($position3)): ?>
-        <span class="position3 <?php echo $params->get('position3', ''); ?>"><?php echo $position3; ?></span>
-    <?php endif; ?>
+    <?php foreach ($parts as $part) : ?>
+        <span class="position<?php echo $part['position']; ?> <?php echo htmlspecialchars($part['type'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo $part['html']; ?></span>
+    <?php endforeach; ?>
 </div>

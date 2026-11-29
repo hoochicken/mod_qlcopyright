@@ -1,0 +1,26 @@
+{
+    "name": "hoochicken/mod_qlcopyright",
+    "description": "Joomla module displaying a copyright line with company and current year",
+    "type": "joomla-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Hoochicken\\Module\\Qlcopyright\\Site\\": "src/",
+            "Hoochicken\\Module\\Qlcopyright\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix --dry-run --diff"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

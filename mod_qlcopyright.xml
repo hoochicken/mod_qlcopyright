@@ -1,34 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension
-        type="module"
-        version="4.0"
-        client="site"
-        method="upgrade">
-    <name>qlcopyright</name>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_QLCOPYRIGHT</name>
     <author>Mareike Riegel</author>
-    <creationDate>20220813</creationDate>
-    <copyright>ql.de</copyright>
+    <creationDate>2026-11-29</creationDate>
+    <copyright>Copyright (C) 2026 ql.de All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>mareike.riegel@ql.de</authorEmail>
-    <authorUrl>ql.de</authorUrl>
-    <version>2.1.0</version>
+    <authorUrl>https://ql.de</authorUrl>
+    <version>3.0.0</version>
     <description>MOD_QLCOPYRIGHT_XML_DESCRIPTION</description>
+    <namespace path="src">Hoochicken\Module\Qlcopyright</namespace>
     <updateservers>
         <server type="extension" priority="1" name="qlcopyright - Updates">https://raw.githubusercontent.com/hoochicken/mod_qlcopyright/main/_jupdate/mod_qlcopyright.xml</server>
     </updateservers>
     <files>
-        <filename module="mod_qlcopyright">mod_qlcopyright.php</filename>
-        <folder>language</folder>
+        <folder module="mod_qlcopyright">services</folder>
+        <folder>src</folder>
         <folder>tmpl</folder>
-        <filename>index.html</filename>
-        <filename>mod_qlcopyright.php</filename>
-        <filename>mod_qlcopyright.xml</filename>
+        <folder>language</folder>
     </files>
     <languages>
-        <language tag="en-GB">language/en-GB/en-GB.mod_qlcopyright.ini</language>
-        <language tag="en-GB">language/en-GB/en-GB.mod_qlcopyright.sys.ini</language>
-        <language tag="de-DE">language/de-DE/de-DE.mod_qlcopyright.ini</language>
-        <language tag="de-DE">language/de-DE/de-DE.mod_qlcopyright.sys.ini</language>
+        <language tag="en-GB">language/en-GB/mod_qlcopyright.ini</language>
+        <language tag="en-GB">language/en-GB/mod_qlcopyright.sys.ini</language>
+        <language tag="de-DE">language/de-DE/mod_qlcopyright.ini</language>
+        <language tag="de-DE">language/de-DE/mod_qlcopyright.sys.ini</language>
     </languages>
     <config>
         <fields name="params">
@@ -36,25 +31,25 @@
                     name="basic">
                 <field type="text" name="company" label="MOD_QLCOPYRIGHT_COMPANY_LABEL"
                        description="MOD_QLCOPYRIGHT_COMPANY_DESC"/>
-                <field type="list" name="year" label="MOD_QLCOPYRIGHT_YEAR_LABEL"
+                <field type="list" name="year" default="year0000" label="MOD_QLCOPYRIGHT_YEAR_LABEL"
                        description="MOD_QLCOPYRIGHT_YEAR_DESC">
                     <option value="year0000">MOD_QLCOPYRIGHT_YEARCURRENT0000</option>
                     <option value="year00">MOD_QLCOPYRIGHT_YEARCURRENT00</option>
                 </field>
-                <field type="spacer" name="spacer" label="MOD_QLCOPYRIGHT_ORDERING"/>
-                <field type="radio" name="position1" label="J1" class="btn-group">
+                <field type="note" name="spacer" label="MOD_QLCOPYRIGHT_ORDERING"/>
+                <field type="list" name="position1" label="MOD_QLCOPYRIGHT_POSITION1">
                     <option value="">JNONE</option>
                     <option value="company">MOD_QLCOPYRIGHT_COMPANY_LABEL</option>
                     <option value="copy">MOD_QLCOPYRIGHT_COPY</option>
                     <option value="year">MOD_QLCOPYRIGHT_YEAR_LABEL</option>
                 </field>
-                <field type="radio" name="position2" label="J2" class="btn-group">
+                <field type="list" name="position2" label="MOD_QLCOPYRIGHT_POSITION2">
                     <option value="">JNONE</option>
                     <option value="company">MOD_QLCOPYRIGHT_COMPANY_LABEL</option>
                     <option value="copy">MOD_QLCOPYRIGHT_COPY</option>
                     <option value="year">MOD_QLCOPYRIGHT_YEAR_LABEL</option>
                 </field>
-                <field type="radio" name="position3" label="J3" class="btn-group">
+                <field type="list" name="position3" label="MOD_QLCOPYRIGHT_POSITION3">
                     <option value="">JNONE</option>
                     <option value="company">MOD_QLCOPYRIGHT_COMPANY_LABEL</option>
                     <option value="copy">MOD_QLCOPYRIGHT_COPY</option>
