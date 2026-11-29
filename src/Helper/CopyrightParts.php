@@ -9,40 +9,34 @@
 
 namespace Hoochicken\Module\Qlcopyright\Site\Helper;
 
-use Joomla\Registry\Registry;
+use Hoochicken\Module\Qlcopyright\Site\Parameter\ParameterBag;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 // phpcs:enable PSR1.Files.SideEffects
 
 /**
- * Builds the (up to) three parts of the copyright line from the params
- * position1..3 (each "company", "copy", "year" or empty).
+ * Builds the (up to) three parts of the copyright line.
  */
 final class CopyrightParts
 {
-    public const COUNT = 3;
-
-    private const YEAR_FORMATS = ['year0000' => 'Y', 'year00' => 'y'];
-
     /**
      * @return list<array{position: int, type: string, html: string}> only the parts that have a value
      */
-    public static function fromParams(Registry $params, ?\DateTimeInterface $now = null): array
+    public static function fromParameters(ParameterBag $parameters, ?\DateTimeInterface $now = null): array
     {
         $now ??= new \DateTimeImmutable();
         $parts = [];
 
-        for ($i = 1; $i <= self::COUNT; $i++) {
-            $type = (string) $params->get('position' . $i, '');
+        foreach ($parameters->getPositions() as $position => $type) {
             $html = match ($type) {
-                'company' => htmlspecialchars((string) $params->get('company', ''), ENT_QUOTES, 'UTF-8'),
-                'copy' => '&copy;',
-                'year' => $now->format(self::YEAR_FORMATS[(string) $params->get('year', '')] ?? 'Y'),
+                ParameterBag::PART_COMPANY => htmlspecialchars($parameters->getCompany(), ENT_QUOTES, 'UTF-8'),
+                ParameterBag::PART_COPY => '&copy;',
+                ParameterBag::PART_YEAR => $now->format($parameters->getYearFormat()),
                 default => '',
             };
-            if ('' !== trim($html)) {
-                $parts[] = ['position' => $i, 'type' => $type, 'html' => $html];
+            if ('' !== $html) {
+                $parts[] = ['position' => $position, 'type' => $type, 'html' => $html];
             }
         }
 

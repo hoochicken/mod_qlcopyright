@@ -7,10 +7,13 @@ history: `CHANGELOG.md`.
 
 - Joomla 6 module, namespace `Hoochicken\Module\Qlcopyright` (+ `\Site`), `services/provider.php`
   (dispatcher factory only).
-- `src/Dispatcher/Dispatcher.php`: `getLayoutData()` adds `parts`.
-- `src/Helper/CopyrightParts.php`: pure logic; params `position1..3` (`company`|`copy`|`year`|empty),
-  `company`, `year` (`year0000` → `Y`, `year00` → `y`, anything else → `Y`). Returns only non-empty parts,
-  `html` already escaped.
+- `src/Parameter/ParameterBag.php`: **the only code that reads the params.** One typed getter per param
+  (`getCompany()`, `getYear()`, `getPosition1..3()`, plus `getPositions()`, `getYearFormat()`), defaults of the
+  manifest, invalid values → default, constants `PART_*`, `YEAR_*`. New param → new getter
+  (`PackageTest::testEveryParamHasAGetterInTheParameterBag`).
+- `src/Dispatcher/Dispatcher.php`: `getLayoutData()` adds `parameters` and `parts`.
+- `src/Helper/CopyrightParts.php`: builds the parts from the ParameterBag (`company`, `&copy;`, year as
+  `Y`/`y`); only non-empty parts, `html` already escaped.
 - `tmpl/default.php`: `<div class="qlcopyright">` with one `<span class="position<n> <type>">` per part
   (templates style these classes – keep them).
 - Param names must stay (`PackageTest::testParamNamesAreKept`).

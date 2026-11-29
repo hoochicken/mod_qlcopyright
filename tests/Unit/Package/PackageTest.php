@@ -122,6 +122,16 @@ final class PackageTest extends TestCase
         $this->assertStringContainsString('hoochicken/mod_qlcopyright/main/_jupdate/mod_qlcopyright.xml', (string) self::manifest()->updateservers->server);
     }
 
+    public function testEveryParamHasAGetterInTheParameterBag(): void
+    {
+        $fields = self::manifest()->xpath('//fieldset[@name!="advanced"]/field[@type!="note" and @type!="spacer"]/@name');
+        $class = new \ReflectionClass(\Hoochicken\Module\Qlcopyright\Site\Parameter\ParameterBag::class);
+
+        foreach ($fields as $name) {
+            $this->assertTrue($class->hasMethod('get' . ucfirst((string) $name)), "ParameterBag::get" . ucfirst((string) $name) . "() missing");
+        }
+    }
+
     public function testParamNamesAreKept(): void
     {
         // renaming a param loses the settings of every site on update

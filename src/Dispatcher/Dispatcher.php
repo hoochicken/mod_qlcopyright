@@ -10,6 +10,7 @@
 namespace Hoochicken\Module\Qlcopyright\Site\Dispatcher;
 
 use Hoochicken\Module\Qlcopyright\Site\Helper\CopyrightParts;
+use Hoochicken\Module\Qlcopyright\Site\Parameter\ParameterBag;
 use Joomla\CMS\Dispatcher\AbstractModuleDispatcher;
 use Joomla\Registry\Registry;
 
@@ -24,7 +25,8 @@ class Dispatcher extends AbstractModuleDispatcher
         $data = parent::getLayoutData();
         /** @var Registry $params */
         $params = $data['params'];
-        $data['parts'] = CopyrightParts::fromParams($params);
+        $data['parameters'] = new ParameterBag($params);
+        $data['parts'] = CopyrightParts::fromParameters($data['parameters']);
 
         return $data;
     }

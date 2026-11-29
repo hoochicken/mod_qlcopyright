@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.1 – 2026-11-29
+
+- New `src/Parameter/ParameterBag.php`: typed getter per param (`getCompany()`, `getYear()`, `getPosition1()` …),
+  defaults of the manifest, invalid values fall back to the default. No other code reads the params.
+
 ## 3.0.0 – 2026-11-29
 
 Joomla 6 only, PHP 8.3+.

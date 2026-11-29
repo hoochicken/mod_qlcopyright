@@ -9,6 +9,7 @@
 namespace Hoochicken\Module\Qlcopyright\Tests\Unit\Helper;
 
 use Hoochicken\Module\Qlcopyright\Site\Helper\CopyrightParts;
+use Hoochicken\Module\Qlcopyright\Site\Parameter\ParameterBag;
 use Joomla\Registry\Registry;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -18,7 +19,7 @@ final class CopyrightPartsTest extends TestCase
 {
     private static function parts(array $params): array
     {
-        return CopyrightParts::fromParams(new Registry($params), new \DateTimeImmutable('2026-11-29'));
+        return CopyrightParts::fromParameters(new ParameterBag(new Registry($params)), new \DateTimeImmutable('2026-11-29'));
     }
 
     public function testConfigurationOfTheSite(): void
